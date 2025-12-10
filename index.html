@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCampus</title>
+    <link rel="icon" type="image/png" href="logo smart campus terbaru.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="page-landing" class="page">
+        <div class="landing-container">
+            <img src="logo smart campus terbaru.png" alt="logo smart terbaru.png" class="logo-small">
+            <h1 class="landing-title">Selamat Datang di SmartCampus</h1>
+            <p class="landing-subtitle">
+                Platform terpadu untuk manajemen tugas, berbagi materi, dan marketplace khusus mahasiswa.
+            </p>
+            <div class="button-group">
+                <button id="goto-login" class="btn btn-primary">Login</button>
+                <button id="goto-register" class="btn btn-secondary">Register</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-register" class="page auth-page" style="display:none;">
+        <div class="auth-card">
+            <h2 class="auth-title">Buat Akun Baru</h2>
+            <form id="register-form" class="auth-form">
+                <input type="text" id="register-username" placeholder="Email" required>
+                <input type="password" id="register-password" placeholder="Password (min. 6 karakter)" required>
+                <button type="submit" class="btn btn-primary btn-full">Register</button>
+            </form>
+            <p class="auth-switch">
+                Sudah punya akun? <button id="switch-to-login" class="link">Login di sini</button>
+            </p>
+        </div>
+    </div>
+
+    <div id="page-login" class="page auth-page" style="display:none;">
+        <div class="auth-card">
+            <h2 class="auth-title">Login ke SmartCampus</h2>
+            <form id="login-form" class="auth-form">
+                <input type="text" id="login-username" placeholder="Email" required>
+                <input type="password" id="login-password" placeholder="Password" required>
+                <button type="submit" class="btn btn-primary btn-full">Login</button>
+            </form>
+            <p class="auth-switch">
+                Belum punya akun? <button id="switch-to-register" class="link">Register di sini</button>
+            </p>
+        </div>
+    </div>
+
+    <div id="page-app" class="page main-app" style="display:none;">
+        <header>
+            <div class="header-content">
+                <div class="header-brand">
+                    <img src="logo smart campus terbaru.png" alt="logo smart terbaru.png" class="logo-small">
+                    <div>
+                        <h1>SmartCampus</h1>
+                        <p>Manajemen tugas, materi, dan marketplace</p>
+                    </div>
+                </div>
+                <nav>
+                    <button data-tab="dashboard" class="nav-button active">Dashboard</button>
+                    <button data-tab="tasks" class="nav-button">Tugas & Jadwal</button>
+                    <button data-tab="materials" class="nav-button">Materi</button>
+                    <button data-tab="market" class="nav-button">Marketplace</button>
+                    <button data-tab="profile" class="nav-button">Profil</button>
+                    <button id="logout-button" class="btn-logout">Logout</button>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <div id="tab-dashboard" class="tab-content">
+                <div class="dashboard-grid">
+                    <div class="main-panel card">
+                        <h2 id="welcome-message" class="welcome-title">Halo, User!</h2>
+                        <p class="welcome-subtitle">Selamat datang kembali! Gunakan dashboard ini untuk akses cepat fitur utama.</p>
+                        <div class="quick-cards">
+                            <div class="quick-card" data-tab-target="tasks">
+                                <h3>Tugas & Jadwal</h3>
+                                <p>Lihat dan atur semua tugas Anda</p>
+                            </div>
+                            <div class="quick-card" data-tab-target="materials">
+                                <h3>Materi Kuliah</h3>
+                                <p>Upload & download materi</p>
+                            </div>
+                            <div class="quick-card" data-tab-target="market">
+                                <h3>Marketplace</h3>
+                                <p>Cari layanan dari mahasiswa</p>
+                            </div>
+                        </div>
+                        <div class="upcoming-tasks">
+                            <h3>Tugas Mendatang</h3>
+                            <ul id="upcoming-tasks-list"> 
+                                </ul>
+                        </div>
+                    </div>
+                    <div class="side-panel card">
+                        <h3>Quotes</h3>
+                        <p>"Jangan tunggu sampai besok, apa yang dapat dikerjakan hari ini"</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-tasks" class="tab-content" style="display:none;">
+                <div class="tasks-grid">
+                    <div class="main-panel">
+                        <h2>Tugas & Jadwal</h2>
+                        <form id="task-form" class="card">
+                            <input type="hidden" id="task-id">
+                            <div class="form-grid">
+                                <input type="text" id="task-title" placeholder="Judul tugas" required>
+                                <input type="text" id="task-course" placeholder="Mata kuliah">
+                                <input type="date" id="task-due" required>
+                                <textarea id="task-note" placeholder="Catatan (opsional)" class="col-span-full"></textarea>
+                            </div>
+                            <div class="button-group">
+                                <button type="submit" id="task-submit-btn" class="btn btn-primary">Tambah Tugas</button>
+                                <button type="button" id="task-cancel-btn" class="btn btn-secondary" style="display:none;">Batal</button>
+                            </div>
+                        </form>
+                        <h3>Semua Tugas</h3>
+                        <ul id="tasks-list" class="item-list">
+                           </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-materials" class="tab-content" style="display:none;">
+                 <div class="main-panel">
+                    <h2>Materi Kuliah</h2>
+                    <form id="material-form" class="card">
+                        <input type="text" id="material-title" placeholder="Judul materi" required>
+                        <input type="text" id="material-course" placeholder="Mata kuliah (opsional)">
+                        <input type="url" id="material-link" placeholder="Link file (opsional)">
+                        <button type="submit" class="btn btn-primary">Tambah Materi</button>
+                    </form>
+                    <h3>Daftar Materi</h3>
+                    <ul id="materials-list" class="item-list">
+                        </ul>
+                 </div>
+            </div>
+
+            <div id="tab-market" class="tab-content" style="display:none;">
+                <div class="market-grid">
+                    <div class="market-form-container">
+                        <div class="card">
+                            <h3>Buat Postingan Baru</h3>
+                            <form id="post-form">
+                                <input type="text" id="post-title" placeholder="Judul (Contoh: Jasa Ketik Cepat)" required>
+                                <textarea id="post-description" placeholder="Deskripsi singkat..." required></textarea>
+                                <input type="number" id="post-price" placeholder="Harga (Contoh: 50000)" required>
+                                <input type="text" id="post-contact" placeholder="Kontak (Contoh: WA 0812... atau ID Line)" required>
+                                <select id="post-category">
+                                    <option value="Jasa">Jasa</option>
+                                    <option value="Barang">Barang</option>
+                                    <option value="Buku">Buku</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                                <button type="submit" class="btn btn-primary">Posting</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="market-posts-container">
+                        <h2>Jelajahi Marketplace</h2>
+                        <div id="posts-list" class="posts-grid">
+                            </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="tab-profile" class="tab-content card" style="display:none;">
+                <h2>Profil Pengguna</h2>
+                <p>Ini adalah halaman profilmu. Saat ini kamu login sebagai: <strong id="profile-username"></strong></p>
+            </div>
+        </main>
+
+        <footer>
+            <p>© <span id="footer-year"></span> SmartCampus</p>
+        </footer>
+    </div>
+    
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
